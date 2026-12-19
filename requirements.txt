@@ -1,0 +1,13 @@
+# The analysis environment (Python 3.14.5 was used).
+numpy==2.4.2
+scipy==1.18.0
+scikit-learn==1.9.0
+matplotlib==3.11.0
+pillow==12.2.0
+pandas==3.0.5              # results_assumptions.py
+# results_embed.py reads embeddings; results_cost.py and harness/tools/embed_artifacts.py
+# compute them and need these two as well (torch with CUDA for the GPU timings; the CPU
+# timing of the cost table runs with any build).
+sentence-transformers==6.0.1
+torch==2.14.0
+# The figure scripts also call the command-line tools pdftoppm (poppler) and pdfcrop (TeX Live).

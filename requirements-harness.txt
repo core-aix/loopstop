@@ -1,0 +1,19 @@
+# The environment of the loops on the GH200 cluster (Python 3.12, one GPU per job).
+# vLLM 0.28 pulls in torch 2.13; the wheels used were the CUDA 13 builds, run under a
+# CUDA 12.7 driver with NVIDIA's forward-compatibility package (see run/serve.sh).
+vllm==0.28
+torch==2.13
+numpy>=1.26
+datasets==5.0.0            # BigCodeBench-Hard (bigcode/bigcodebench-hard, split v0.1.4); it
+                           # brings huggingface_hub, which harness/tools/fetch_qa_data.py
+                           # and harness/tools/fetch_travelplanner.sh use
+pyarrow                    # the TheoremQA parquet file (harness/tools/fetch_qa_data.py)
+pandas==3.0.3              # MLAgentBench scorers, the TravelPlanner checker
+scikit-learn==1.9.0        # MLAgentBench scorers and starters
+sentence-transformers==6.0.1   # harness/tools/embed_artifacts.py
+# The two image tasks of MLAgentBench-Kaggle ran their scripts under torch 2.11 (CUDA
+# 12.8) with pillow, pandas and scikit-learn on a two-GPU workstation, and their data
+# fetch scripts need kaggle (the API client), requests, and tensorflow for the TFRecord
+# conversion (harness/tools/convert_contrails.py).
+# The MLAgentBench-Kaggle roles are called through the `claude` command-line interface
+# (Claude Haiku 4.5), which must be installed and logged in on that machine.

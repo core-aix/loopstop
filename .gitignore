@@ -1,0 +1,12 @@
+# Folders the programs create when they run (README, "Where files are saved"):
+# the downloaded benchmark data
+/data/
+# the recorded loops, the embeddings, the analysis results, the table bodies, the
+# figures, the caches and the logs
+/results/
+__pycache__/
+*.pyc
+.venv*/
+# leftovers of patch
+*.orig
+*.rej
